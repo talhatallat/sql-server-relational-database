@@ -1,9 +1,9 @@
-
 select * from Vehicle
-select * from Stock
-select * from Consignment
+select * from VRT
+select * from Custumer
 select * from Supplier
-
+select * from NCT
+select * from ShipmentOffload
 
 /*
 INSERT INTO Vehicle
@@ -79,7 +79,7 @@ GO
 
 
 /*
--- to delete JuttCarsLtd database
+-- to delete the JuttCarsLtd database
 USE master;
 GO
 
