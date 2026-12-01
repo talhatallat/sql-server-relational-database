@@ -7,6 +7,8 @@ A relational database management system designed for JUTT CARS LTD, an automotiv
 
 The project uses Microsoft SQL Server to design, implement and manage a structured database supporting the vehicle importation, stock management, registration, inspection, repairs and sales processes.
 
+<img width="3332" height="1209" alt="jutt_cars_erd" src="https://github.com/user-attachments/assets/d6f48a43-f366-4065-9786-d18eda6da50c" />
+
 ### Technologies
 * Database Management System: Microsoft SQL Server
 * Query Language: Transact-SQL (T-SQL)
