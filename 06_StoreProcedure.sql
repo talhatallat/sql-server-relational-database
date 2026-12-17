@@ -1,5 +1,4 @@
 /*
-** Functionality: Returns the vehicle details and customer name for a sold vehicle
 ** Date Created: 13 Dec 2026
 ** Created by: Talha Tallat
 */
@@ -34,7 +33,7 @@ go
 
 
 /**** USING PROCS TO INSERT *****/
--- Inser into Supplier Table
+-- Insert into Supplier Table
 create proc InsertSupplier
 @SupName varchar(50)
 AS
@@ -52,10 +51,10 @@ Begin Catch
 End Catch
 go
 
---exec InsertSupplier 'Dublin Motors'
---exec InsertSupplier 'Cork Cars'
---exec InsertSupplier 'Galway Auto'
---go
+exec InsertSupplier 'Dublin Motors' -- this name with new supplier id 6
+exec InsertSupplier 'Cork Cars' -- this name with new supplier id 7
+exec InsertSupplier 'Galway Auto' -- this name with new supplier id 8
+go
 select * from Supplier
 go
 
@@ -80,12 +79,12 @@ Begin Catch
 End Catch
 go
 
---valid: existing SupID 21 !!! may change when the program is run due to the SCOPE_IDENTITY generats itself in assending order
---exec InsertVehicle 'CH-00000010', 21, 'Ford', 'Focus', 'Available'
---go
---valid: existing SupID 22 !!! may change when the program is run due to the SCOPE_IDENTITY generats itself in assending order
---exec InsertVehicle 'CH-00000011', 22, 'Toyota', 'Prius', 'Available'
---go
+--valid: created SupID 6 in the Supplier table in previous insert!!!
+exec InsertVehicle 'CH-00000010', 6, 'Ford', 'Focus', 'Available'
+go
+--valid: created SupID 7 in the Supplier table in the previous insert!!! 
+exec InsertVehicle 'CH-00000011', 7, 'Toyota', 'Prius', 'Available'
+go
 
 select * from Vehicle where ChassisNo in ('CH-00000010', 'CH-00000011')
 go
@@ -118,14 +117,14 @@ go
 --exec DelVehicle 'CH-99999999'
 --go
 
---exec DelVehicle 'CH-00000011'
---go
+exec DelVehicle 'CH-00000011' -- deleting this vehicle with this chassis no.
+go
 
---select ChassisNo, SupID, Manufacturer, Model, Status, RegNo, CustID from Vehicle
---go
+select ChassisNo, SupID, Manufacturer, Model, Status, RegNo, CustID from Vehicle
+go
 
 
-/**** USING PROCS TO Search with NON-Cliustered Index *****/
+/**** USING PROCS TO Search with NON-Clustered Index *****/
 create proc GetVehiclesByManufacturer
 @Manufacturer varchar(50) -- searched column, covered by IX_Vehicle_Manufacturer
 AS
@@ -142,7 +141,7 @@ else
 	print 'No vehicles found for this manufacturer'
 go
 
-exec GetVehiclesByManufacturer 'Ford'
+exec GetVehiclesByManufacturer 'Ford' -- filters by Ford manufacturer, shows its chassis no, reg no, model, status
 go
-exec GetVehiclesByManufacturer 'Nonexistent Make'
+exec GetVehiclesByManufacturer 'Nonexistent Make' -- doesn’t exist, prints out No Vehicles found for this manufacturer
 go
