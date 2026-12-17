@@ -32,7 +32,7 @@ GO
 -- 2. SEARCH-BASED NON-CLUSTERED INDEXES
 -- =============================================
 
--- Custumer: search customers by email address
+-- Customer: search customers by email address
 CREATE NONCLUSTERED INDEX IX_Custumer_CustEmail
 ON dbo.Custumer (CustEmail);
 GO
