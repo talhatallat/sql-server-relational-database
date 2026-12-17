@@ -48,14 +48,14 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON dbo.NCT             TO Role_Admin;
 GRANT SELECT, INSERT, UPDATE, DELETE ON dbo.ShipmentOffload TO Role_Admin;
 
 -- Permissions for Role_Procurement
--- Grants read, create, modify access. To manages suppliers and vehicle purchases but not to delete records
+-- Grants read, create, modify access. To manage suppliers and vehicle purchases but not to delete records
 -- Manage supplier records, not to delete
 GRANT SELECT, INSERT, UPDATE ON dbo.Supplier TO Role_Procurement;
--- Manage vehicle purchasing records, but not to delete
+-- Manage vehicle purchasing records, but not delete
 GRANT SELECT, INSERT, UPDATE ON dbo.Vehicle TO Role_Procurement;
 
 -- Permissions for Role_Shipping
--- Grants (Grants read, create) access to Manage shipment and arrival records, but not to delete records
+-- Grants (Grants read, create) access to manage shipment and arrival records, but not to delete records
 GRANT SELECT, INSERT, UPDATE ON dbo.ShipmentOffload TO Role_Shipping;
 -- Read supplier information only
 GRANT SELECT ON dbo.Supplier TO Role_Shipping;
@@ -64,7 +64,7 @@ GRANT SELECT ON dbo.Vehicle TO Role_Shipping;
 
 -- Permissions for Role_Compliance
 -- Grants only view access to contractors for vehicle registration and testing requirements
--- Read VRT records bookings
+-- Read VRT records and bookings
 GRANT SELECT ON dbo.VRT TO Role_Compliance;
 -- Read NCT bookings
 GRANT SELECT ON dbo.NCT TO Role_Compliance;
