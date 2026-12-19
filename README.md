@@ -9,6 +9,10 @@ The project uses Microsoft SQL Server to design, implement and manage a structur
 
 <img width="3332" height="1209" alt="jutt_cars_erd" src="https://github.com/user-attachments/assets/d6f48a43-f366-4065-9786-d18eda6da50c" />
 
+DataODBC connection: Python talks to SQL Server through Microsoft's ODBC driver. The py script pulls rows from SQL Server into a table in Python, then `matplotlib` plots each row as a dot: the date sold along the bottom and the customer ID up the side. The dots are joined by a line so you can see how the sales are spread over time.
+<img width="640" height="480" alt="Figure_1" src="https://github.com/user-attachments/assets/6eed1b64-13ef-4ef9-9f09-f7ba756bfe65" />
+
+
 ### Technologies
 * Database Management System: Microsoft SQL Server
 * Query Language: Transact-SQL (T-SQL)
